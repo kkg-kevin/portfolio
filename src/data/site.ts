@@ -3,6 +3,7 @@ export const navItems = [
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
+  { id: 'playground', label: 'Playground' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ] as const

@@ -1,4 +1,5 @@
-import { Code2, GraduationCap } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronDown, Code2, GraduationCap } from 'lucide-react'
 import { Section } from '../../components/layout/Section'
 import { Reveal } from '../../components/ui/Reveal'
 import { SectionHeading } from '../../components/ui/SectionHeading'
@@ -14,6 +15,7 @@ const kinds: Record<ExperienceEntry['kind'], { label: string; icon: typeof Code2
 
 function ExperienceItem({ entry, isLast }: { entry: ExperienceEntry; isLast: boolean }) {
   const kind = kinds[entry.kind]
+  const [expanded, setExpanded] = useState(false)
 
   return (
     <li className="relative pb-12 pl-12 last:pb-0">
@@ -33,9 +35,18 @@ function ExperienceItem({ entry, isLast }: { entry: ExperienceEntry; isLast: boo
       </div>
 
       <div className="min-w-0">
-        <h3 className="text-xl font-semibold tracking-tight text-ink">{entry.role}</h3>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((current) => !current)}
+          className="flex w-full items-start justify-between gap-4 text-left"
+        >
+          <h3 className="text-xl font-semibold tracking-tight text-ink">{entry.role}</h3>
+          <ChevronDown aria-hidden="true" className={cn('mt-1 size-5 shrink-0 text-ink-3 transition-transform', expanded && 'rotate-180')} />
+        </button>
         <p className="mt-1 text-ink-2">{entry.organisation}</p>
-        <ul className="mt-4 space-y-2.5">
+        {entry.focus ? <p className="mt-1 font-mono text-xs text-accent">{entry.focus}</p> : null}
+        <ul className={cn('mt-4 space-y-2.5', !expanded && 'line-clamp-2')}>
           {entry.highlights.map((highlight) => (
             <li key={highlight} className="relative pl-5 text-[0.9375rem] leading-relaxed text-ink-2">
               <span aria-hidden="true" className="absolute left-0 top-[0.7em] h-px w-2.5 bg-ink-3" />

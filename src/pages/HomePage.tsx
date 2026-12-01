@@ -6,6 +6,7 @@ import { Experience } from '../sections/Experience/Experience'
 import { FeaturedProjects } from '../sections/FeaturedProjects/FeaturedProjects'
 import { Hero } from '../sections/Hero/Hero'
 import { Skills } from '../sections/Skills/Skills'
+import { EngineeringPlayground } from '../components/interactions/EngineeringPlayground'
 
 export function HomePage() {
   useDocumentMeta({
@@ -20,6 +21,7 @@ export function HomePage() {
       <FeaturedProjects />
       <Experience />
       <Skills />
+      <EngineeringPlayground />
       <About />
       <Contact />
     </>

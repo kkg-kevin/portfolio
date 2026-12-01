@@ -81,6 +81,8 @@ export interface ExperienceEntry {
   /** Display text, e.g. "May 2026 – Present". */
   period: string
   kind: 'engineering' | 'mentoring'
+  /** Short, accurate distinction when roles at the same organisation overlap. */
+  focus?: string
   stack?: string[]
   highlights: string[]
 }

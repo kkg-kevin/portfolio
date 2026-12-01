@@ -101,6 +101,7 @@ public/
 src/
   components/
     forms/        ContactForm, Field
+    interactions/ DeveloperTerminal, EngineeringPlayground
     layout/       Layout, Container, Section, Footer
     navigation/   Header with the mobile menu
     projects/     ProjectCard, ProjectVisual, visuals/
@@ -128,6 +129,12 @@ Both themes use the same token names. The dark values are in `@theme` and the li
 To follow the visitor's system setting on a first visit instead of always starting dark, extend the script in `index.html` to check `matchMedia('(prefers-color-scheme: light)')` when nothing is saved.
 
 Routes: `/`, `/work/:slug`, `/privacy`, and a not-found page for anything else.
+
+### Interactive portfolio tools
+
+The hero terminal and the persistent terminal launcher share command output and history for the duration of a page visit. The floating terminal supports keyboard focus trapping, Escape-to-close and the Ctrl/Cmd+K shortcut. Its commands navigate the existing portfolio routes and never execute shell commands.
+
+The Engineering Playground uses the selected project's case-study data for its architecture view and clearly labels API examples as simulated. GitHub repository data is requested only when the Playground approaches the viewport; unavailable live data falls back to the profile link.
 
 ## Deployment
 
@@ -185,7 +192,7 @@ To go further and redirect the secondary's visitors to the primary:
 Results from the last run during development, against the production build:
 
 - `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` all pass.
-- Unit and component tests cover contact form validation, success only after confirmation, failure and network-error handling, the email-draft fallback, the mobile menu, routing, direct case-study URLs, the not-found page and content integrity.
+- Unit and component tests cover contact form validation, success only after confirmation, failure and network-error handling, the email-draft fallback, the mobile menu, routing, direct case-study URLs, the not-found page, terminal command help/navigation/shared output/focus handling, project-specific Playground data and content integrity.
 - Browser checks in Microsoft Edge at 375, 768, 1024 and 1440 px wide: no horizontal overflow or console errors on any page; navigation and anchor scrolling; the mobile menu; the CV download; case-study navigation; inline form errors; skip link; reduced motion.
 - Light theme checks at 320, 375 and 1440 px: the toggle switches themes, the choice survives a reload and route changes, and there is no overflow.
 - Colour contrast for every text token on every surface is 4.5:1 or better in both themes.

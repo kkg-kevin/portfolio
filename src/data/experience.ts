@@ -13,6 +13,7 @@ export const experience: ExperienceEntry[] = [
     organisation: 'Digifunzi',
     period: 'May 2026 – Present',
     kind: 'engineering',
+    focus: 'Learning management system',
     stack: ['React', 'Node.js', 'Express', 'MySQL'],
     highlights: [
       'Designed and developed a full-stack LMS supporting curriculum, assessment, learner management, billing and educator payment workflows.',
@@ -27,6 +28,7 @@ export const experience: ExperienceEntry[] = [
     organisation: 'Digifunzi',
     period: 'May 2026 – Present',
     kind: 'engineering',
+    focus: 'Public website and diagnostic assessment',
     stack: ['React', 'JavaScript', 'REST APIs', 'Puppeteer'],
     highlights: [
       'Developed the React-based public website, integrated with the LMS through REST APIs.',
