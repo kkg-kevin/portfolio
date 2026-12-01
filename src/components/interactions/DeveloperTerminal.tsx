@@ -301,7 +301,7 @@ export function DeveloperTerminal({ variant = 'floating' }: DeveloperTerminalPro
           <div
             ref={dialogRef}
             className={cn(
-              'overflow-hidden border border-line-strong bg-[#07101c] text-[#dce9f7]',
+              'terminal-window overflow-hidden border border-line-strong bg-[var(--terminal-background)] text-[var(--terminal-text)]',
               inline
                 ? 'h-[19rem] rounded-xl shadow-xl shadow-[#040713]/20 sm:h-[21rem]'
                 : 'fixed inset-x-3 bottom-4 z-[70] max-h-[70dvh] rounded-xl shadow-2xl sm:bottom-6 sm:left-auto sm:right-6 sm:w-[34rem]',
@@ -311,28 +311,28 @@ export function DeveloperTerminal({ variant = 'floating' }: DeveloperTerminalPro
             aria-label="Developer terminal"
             onKeyDown={onDialogKeyDown}
           >
-            <div className="flex h-11 items-center justify-between border-b border-white/10 px-3">
+            <div className="flex h-11 items-center justify-between border-b border-[var(--terminal-rule)] px-3">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-[#ff6b6b]" />
                 <span className="size-2 rounded-full bg-[#ffd43b]" />
                 <span className="size-2 rounded-full bg-[#51cf66]" />
-                <span className="ml-2 font-mono text-xs text-[#91a4b8]">portfolio@kevin:~</span>
+                <span className="ml-2 font-mono text-xs text-[var(--terminal-muted)]">portfolio@kevin:~</span>
               </div>
               {!inline ? (
-                <button type="button" onClick={closeFloating} aria-label="Close terminal" className="flex size-8 items-center justify-center rounded-md text-[#91a4b8] hover:bg-white/10 hover:text-white">
+                <button type="button" onClick={closeFloating} aria-label="Close terminal" className="flex size-8 items-center justify-center rounded-md text-[var(--terminal-muted)] hover:bg-[var(--terminal-hover)] hover:text-[var(--terminal-text)]">
                   <X aria-hidden="true" className="size-4" />
                 </button>
               ) : null}
             </div>
             <div ref={outputRef} className={cn('overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed sm:text-sm', inline ? 'h-[calc(100%-8.5rem)]' : 'max-h-[calc(70dvh-8.5rem)]')} aria-live="polite">
               {lines.map((line) => (
-                <pre key={line.id} className={cn('whitespace-pre-wrap break-words', line.kind === 'command' && 'mt-2 text-[#74a7ff]', line.kind === 'error' && 'text-[#ff8f8f]')}>{line.text}</pre>
+                <pre key={line.id} className={cn('whitespace-pre-wrap break-words', line.kind === 'command' && 'mt-2 text-[var(--terminal-command)]', line.kind === 'error' && 'text-[var(--terminal-error)]')}>{line.text}</pre>
               ))}
               {suggestions.length ? (
-                <p className="mt-2 text-[11px] text-[#73879a]">Suggestions: {suggestions.slice(0, 5).join(', ')}</p>
+                <p className="mt-2 text-[11px] text-[var(--terminal-subtle)]">Suggestions: {suggestions.slice(0, 5).join(', ')}</p>
               ) : null}
             </div>
-            <form onSubmit={onSubmit} className="border-t border-white/10 px-3 py-2 font-mono text-sm">
+            <form onSubmit={onSubmit} className="border-t border-[var(--terminal-rule)] px-3 py-2 font-mono text-sm">
               {inline ? (
                 <div className="mb-2 flex gap-1.5 overflow-x-auto" aria-label="Suggested terminal commands">
                   {['help', 'projects', 'skills', 'experience', 'contact'].map((command) => (
@@ -340,25 +340,27 @@ export function DeveloperTerminal({ variant = 'floating' }: DeveloperTerminalPro
                       key={command}
                       type="button"
                       onClick={() => execute(command)}
-                      className="shrink-0 rounded border border-white/10 px-2 py-1 text-[11px] text-[#91a4b8] hover:border-[#74a7ff]/60 hover:text-[#74a7ff]"
+                      className="shrink-0 rounded border border-[var(--terminal-rule)] px-2 py-1 text-[11px] text-[var(--terminal-muted)] hover:border-[var(--terminal-hover-border)] hover:text-[var(--terminal-command)]"
                     >
                       {command}
                     </button>
                   ))}
                 </div>
               ) : null}
-              <div className="flex items-center">
-                <label htmlFor={`terminal-command-${variant}`} className="mr-2 text-[#51cf66]">$</label>
+              <div className="terminal-input-row flex items-center">
+                <label htmlFor={`terminal-command-${variant}`} className="mr-2 text-[var(--terminal-prompt)]">$</label>
+                <span aria-hidden="true" className="terminal-cursor mr-2 h-4 w-0.5 shrink-0 bg-[var(--terminal-prompt)]" />
                 <input
                   ref={inputRef}
                   id={`terminal-command-${variant}`}
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
                   onKeyDown={onKeyDown}
+                  placeholder="Type a command, e.g. help"
                   autoComplete="off"
                   spellCheck={false}
                   aria-label="Terminal command"
-                  className="min-w-0 flex-1 bg-transparent text-[#dce9f7] outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-[var(--terminal-text)] outline-none placeholder:text-[var(--terminal-subtle)]"
                 />
               </div>
             </form>

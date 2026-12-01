@@ -137,10 +137,50 @@
   }
 }
 
+@keyframes terminal-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
 @layer components {
   /* Hero entrance. Each element sets its own animation-delay inline. */
   .rise {
     animation: rise 0.5s var(--ease-out-soft) both;
+  }
+
+  .terminal-window {
+    --terminal-background: #07101c;
+    --terminal-text: #dce9f7;
+    --terminal-muted: #91a4b8;
+    --terminal-subtle: #73879a;
+    --terminal-command: #74a7ff;
+    --terminal-error: #ff8f8f;
+    --terminal-prompt: #51cf66;
+    --terminal-rule: rgb(255 255 255 / 10%);
+    --terminal-hover: rgb(255 255 255 / 10%);
+    --terminal-hover-border: rgb(116 167 255 / 60%);
+  }
+
+  :root[data-theme='light'] .terminal-window {
+    --terminal-background: #f7f9fc;
+    --terminal-text: #172033;
+    --terminal-muted: #52627a;
+    --terminal-subtle: #5a6780;
+    --terminal-command: #2459d6;
+    --terminal-error: #b42318;
+    --terminal-prompt: #086a4f;
+    --terminal-rule: rgb(15 23 42 / 14%);
+    --terminal-hover: rgb(15 23 42 / 6%);
+    --terminal-hover-border: rgb(36 89 214 / 50%);
+  }
+
+  .terminal-cursor {
+    animation: terminal-blink 1s steps(2, start) infinite;
+  }
+
+  .terminal-input-row:focus-within .terminal-cursor {
+    visibility: hidden;
   }
 
   /* Faint engineering grid behind the hero, faded out towards the edges. */

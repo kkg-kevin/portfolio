@@ -11,6 +11,44 @@ function CurrentLocation() {
 }
 
 describe('DeveloperTerminal', () => {
+  it('shows a typing prompt and blinking cursor when opened', async () => {
+    const user = userEvent.setup()
+    const { container } = renderWithProviders(
+      <DeveloperTerminalProvider>
+        <DeveloperTerminal />
+      </DeveloperTerminalProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open developer terminal' }))
+
+    expect(screen.getByRole('textbox', { name: 'Terminal command' })).toHaveAttribute(
+      'placeholder',
+      'Type a command, e.g. help',
+    )
+    expect(container.querySelector('.terminal-cursor')).toBeInTheDocument()
+  })
+
+  it('keeps the open terminal available while switching between themes', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(
+      <DeveloperTerminalProvider>
+        <DeveloperTerminal />
+      </DeveloperTerminalProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open developer terminal' }))
+    const dialog = screen.getByRole('dialog', { name: 'Developer terminal' })
+    const input = within(dialog).getByRole('textbox', { name: 'Terminal command' })
+
+    await user.type(input, 'theme light{Enter}')
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+    expect(dialog).toBeInTheDocument()
+
+    await user.type(input, 'theme dark{Enter}')
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+    expect(dialog).toBeInTheDocument()
+  })
+
   it('shows help as a readable, grouped command list', async () => {
     const user = userEvent.setup()
     renderWithProviders(

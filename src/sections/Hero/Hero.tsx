@@ -5,7 +5,7 @@ import { ButtonLink } from '../../components/ui/Button'
 import { SocialIcon } from '../../components/ui/icons'
 import { profile, socials } from '../../data/profile'
 import { cn } from '../../lib/cn'
-import { DeveloperTerminal } from '../../components/interactions/DeveloperTerminal'
+import { HeroDiagram } from './HeroDiagram'
 
 interface RiseProps {
   children: ReactNode
@@ -100,13 +100,7 @@ export function Hero() {
           </div>
 
           <Rise delay={0.15} className="mx-auto w-full max-w-md lg:max-w-none">
-            <div className="overflow-hidden rounded-xl border border-line-strong/80 bg-card shadow-2xl shadow-shadow">
-              <div className="flex h-10 items-center justify-between border-b border-line px-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">Interactive portfolio shell</p>
-                <span className="hidden font-mono text-[10px] text-mint sm:inline">connected</span>
-              </div>
-              <DeveloperTerminal variant="inline" />
-            </div>
+            <HeroDiagram />
           </Rise>
         </div>
       </Container>

@@ -18,6 +18,9 @@ describe('App routes', () => {
     renderAt('/')
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Building software that solves real problems.')
+    expect(screen.getByRole('button', { name: 'Open developer terminal' })).toBeInTheDocument()
+    expect(screen.queryByRole('textbox', { name: 'Terminal command' })).not.toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Diagram of the layers Kevin works across/ })).toBeInTheDocument()
     for (const id of ['work', 'experience', 'skills', 'about', 'contact']) {
       expect(document.getElementById(id)).toBeInTheDocument()
     }
