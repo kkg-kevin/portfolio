@@ -36,7 +36,7 @@ npm run test:watch   # run tests in watch mode
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` for local work. `.env.local` is ignored by git.
+Create `.env.local` for local work and add the variables you need from the table below. `.env.local` is ignored by git.
 
 | Variable | Purpose | If unset |
 | --- | --- | --- |
